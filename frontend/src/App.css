@@ -1,0 +1,94 @@
+/* BODY */
+
+body {
+  background: #f6f7fb;
+}
+
+/* CARD */
+
+.play-card {
+  background: white;
+  padding: 18px;
+  border-radius: 18px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  transition: all 0.25s ease;
+}
+
+/* HOVER */
+
+.play-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 14px 30px rgba(0,0,0,0.15);
+}
+
+/* LEFT SIDE */
+
+.app-left {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+/* ICON */
+
+.icon-box {
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
+  background: linear-gradient(135deg,#00c6ff,#0072ff);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: white;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+/* TEXT */
+
+.app-name {
+  font-weight: 600;
+  margin: 0;
+}
+
+.app-desc {
+  font-size: 14px;
+  color: gray;
+  margin: 2px 0;
+}
+
+.rating {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* BUTTON */
+
+.install-btn {
+  border: none;
+  padding: 7px 18px;
+  border-radius: 12px;
+  font-weight: 500;
+
+  background: linear-gradient(135deg,#00c6ff,#0072ff);
+  color: white;
+}
+
+.install-btn:hover {
+  opacity: 0.9;
+}
+
+.installed-btn {
+  background: #6c757d;
+  color: white;
+  border: none;
+  padding: 7px 18px;
+  border-radius: 12px;
+}
