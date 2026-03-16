@@ -4,7 +4,11 @@ const userSchema = new mongoose.Schema({
   name: String,
   email: String,
   password: String,
-  role: String // user or owner
+  role: {
+    type: String,
+    enum: ["user", "owner"],
+    default: "user"
+  }
 });
 
 module.exports = mongoose.model("User", userSchema);

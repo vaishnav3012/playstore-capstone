@@ -8,7 +8,8 @@ const appSchema = new mongoose.Schema({
   rating: Number,
   genre: String,
   ownerId: String,
-  visible: { type: Boolean, default: true }
+  visible: { type: Boolean, default: true },
+  downloads: { type: Number, default: 0 },
 });
 
 module.exports = mongoose.model("App", appSchema);

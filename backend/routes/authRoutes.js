@@ -1,43 +1,71 @@
 const express = require("express");
 const router = express.Router();
+const User = require("../models/user");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 
-const User = require("../models/user");
-
-// REGISTER
+// ================= REGISTER =================
 router.post("/register", async (req, res) => {
-  try {
-    const hash = await bcrypt.hash(req.body.password, 10);
+try {
+const { email, password, role } = req.body;
 
-    const user = await User.create({
-      name: req.body.name,
-      email: req.body.email,
-      password: hash,
-      role: req.body.role
-    });
+// hash password
+const hash = await bcrypt.hash(password, 10);
 
-    res.json(user);
-  } catch (err) {
-    res.status(500).send(err.message);
+const user = await User.create({
+  email,
+  password: hash,
+  role: role || "user" // default role user
+});
+
+res.json({
+  message: "User registered successfully",
+  user
+});
+
+
+} catch (err) {
+res.status(500).json(err.message);
+}
+});
+
+// ================= LOGIN =================
+router.post("/login", async (req, res) => {
+try {
+const { email, password } = req.body;
+
+
+const user = await User.findOne({ email });
+
+if (!user) {
+  return res.status(400).json("Invalid login");
+}
+
+const valid = await bcrypt.compare(password, user.password);
+
+if (!valid) {
+  return res.status(400).json("Invalid login");
+}
+
+const token = jwt.sign(
+  { id: user._id },
+  "secret",
+  { expiresIn: "1d" }
+);
+
+res.json({
+  token,
+  user: {
+    id: user._id,
+    email: user.email,
+    role: user.role
   }
 });
 
-// LOGIN
-router.post("/login", async (req, res) => {
-  try {
-    const user = await User.findOne({ email: req.body.email });
-    if (!user) return res.status(400).send("User not found");
 
-    const valid = await bcrypt.compare(req.body.password, user.password);
-    if (!valid) return res.status(400).send("Wrong password");
-
-    const token = jwt.sign({ id: user._id }, "secret");
-
-    res.json({ token, user });
-  } catch (err) {
-    res.status(500).send(err.message);
-  }
+} catch (err) {
+res.status(500).json(err.message);
+}
 });
 
 module.exports = router;

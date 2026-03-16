@@ -6,6 +6,8 @@ import Home from "./pages/Home";
 import AppDetails from "./pages/AppDetails";
 import Login from "./pages/Login";
 import { Toaster } from "react-hot-toast";
+import OwnerDashboard from "./pages/OwnerDashboard";
+
 
 function App() {
   return (
@@ -29,8 +31,9 @@ function App() {
 
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/login" element={<Login />} />   {/* ✅ THIS WAS MISSING */}
+          <Route path="/login" element={<Login />} />   
           <Route path="/app/:id" element={<AppDetails />} />
+          <Route path="/owner" element={<OwnerDashboard />} />
         </Routes>
 
       </BrowserRouter>

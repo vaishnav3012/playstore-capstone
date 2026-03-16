@@ -5,94 +5,115 @@ import { FaStar } from "react-icons/fa";
 import toast from "react-hot-toast";
 
 function AppDetails() {
-  const { id } = useParams();
+const { id } = useParams();
 
-  const [app, setApp] = useState(null);
-  const [reviews, setReviews] = useState([]);
-  const [comment, setComment] = useState("");
-  const [rating, setRating] = useState(5);
+const [app, setApp] = useState(null);
+const [reviews, setReviews] = useState([]);
+const [comment, setComment] = useState("");
+const [rating, setRating] = useState(5);
 
-  // ✅ FETCH APP + REVIEWS
-  useEffect(() => {
-    fetchApp();
-    fetchReviews();
-  }, [id]);
+// FETCH APP + REVIEWS
+useEffect(() => {
+fetchApp();
+fetchReviews();
+}, [id]);
 
-  const fetchApp = async () => {
-    try {
-      const res = await api.get(`/apps/${id}`);
-      setApp(res.data);
-    } catch (err) {
-      console.log(err);
-    }
-  };
+const fetchApp = async () => {
+try {
+const res = await api.get(`/apps/${id}`);
+setApp(res.data);
+} catch (err) {
+console.log(err);
+}
+};
 
-  const fetchReviews = async () => {
-    try {
-      const res = await api.get(`/reviews/${id}`);
-      setReviews(res.data);
-    } catch (err) {
-      console.log(err);
-    }
-  };
+const fetchReviews = async () => {
+try {
+const res = await api.get(`/reviews/${id}`);
+setReviews(res.data);
+} catch (err) {
+console.log(err);
+}
+};
 
-  // ✅ ADD REVIEW
-  const handleReview = async () => {
-    if (!localStorage.getItem("token")) {
-      toast.error("Login first bro 😄");
-      return;
-    }
+// ADD REVIEW
+const handleReview = async () => {
+if (!localStorage.getItem("token")) {
+toast.error("Login first bro 😄");
+return;
+}
 
-    try {
-      await api.post("/reviews", {
-        appId: id,
-        comment,
-        rating,
-      });
 
-      toast.success("Review added 😄");
+try {
+  await api.post("/reviews", {
+    appId: id,
+    comment,
+    rating,
+  });
 
-      setComment("");
-      setRating(5);
+  toast.success("Review added 😄");
 
-      fetchReviews();
-    } catch (err) {
-      console.log(err);
-    }
-  };
+  setComment("");
+  setRating(5);
 
-  if (!app) return <div className="container mt-4">Loading...</div>;
+  fetchReviews();
+} catch (err) {
+  console.log(err);
+}
 
-  return (
-    <div className="container mt-4">
 
-      {/* APP HEADER */}
-      <div className="d-flex align-items-center mb-4">
+};
 
-        <div className="icon-box me-3">
-          {app?.name?.charAt(0)}
-        </div>
+// INSTALL APP (INCREASE DOWNLOAD)
+const handleInstall = async () => {
+try {
+await api.put(`/apps/download/${id}`);
 
-        <div>
-          <h3 className="fw-bold">{app.name}</h3>
 
-          <div className="d-flex align-items-center">
-            <FaStar className="text-warning me-1" />
-            {app.rating}
-          </div>
-        </div>
+  toast.success("App downloaded 😄");
 
+  fetchApp(); // refresh downloads
+} catch (err) {
+  console.log(err);
+}
+
+
+};
+
+if (!app) return <div className="container mt-4">Loading...</div>;
+
+return ( <div className="container mt-4">
+
+
+  {/* APP HEADER */}
+  <div className="d-flex align-items-center mb-4">
+    <div className="icon-box me-3">
+      {app?.name?.charAt(0)}
+    </div>
+
+    <div>
+      <h3 className="fw-bold">{app.name}</h3>
+
+      <div className="d-flex align-items-center">
+        <FaStar className="text-warning me-1" />
+        {app.rating}
       </div>
+    </div>
+  </div>
 
-      {/* DESCRIPTION */}
-      <p className="text-muted">{app.description}</p>
+  {/* DESCRIPTION */}
+  <p className="text-muted">{app.description}</p>
 
-      {/* INSTALL BUTTON */}
-      <button className="btn btn-success mb-3">Install</button>
+  {/* INSTALL BUTTON */}
+  <button className="btn btn-success mb-3" onClick={handleInstall}>
+    Install
+  </button>
 
-      <hr />
+  <hr />
 
-      {/* ✅ ADD REVIEW */}
+  {/* ADD REVIEW */}
+  {localStorage.getItem("token") ? (
+    <>
       <h4>Add Review</h4>
 
       <input
@@ -114,23 +135,29 @@ function AppDetails() {
       <button className="btn btn-dark mb-3" onClick={handleReview}>
         Submit Review
       </button>
+    </>
+  ) : (
+    <p className="text-muted">🔒 Please login to add review</p>
+  )}
 
-      {/* ✅ SHOW REVIEWS */}
-      <h4>Reviews</h4>
+  {/* SHOW REVIEWS */}
+  <h4>Reviews</h4>
 
-      {reviews.length === 0 ? (
-        <p>No reviews yet</p>
-      ) : (
-        reviews.map((r, i) => (
-          <div key={i} className="border p-2 mb-2 rounded">
-            ⭐ {r.rating}
-            <p>{r.comment}</p>
-          </div>
-        ))
-      )}
+  {reviews.length === 0 ? (
+    <p>No reviews yet</p>
+  ) : (
+    reviews.map((r, i) => (
+      <div key={i} className="border p-2 mb-2 rounded">
+        ⭐ {r.rating}
+        <p>{r.comment}</p>
+      </div>
+    ))
+  )}
 
-    </div>
-  );
+</div>
+
+
+);
 }
 
 export default AppDetails;
