@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Event Management</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- Header -->
+<header class="text-center p-5">
+    <h1>Elite Events</h1>
+    <p>Your Dream Events, Perfectly Managed</p>
+</header>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <div class="container">
+        <a class="navbar-brand" href="index.html">Elite Events</a>
+
+        <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+                <a class="nav-link" href="index.html">Home</a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" href="../userstory2/dashboard.html">Events</a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" href="#register">Register</a>
+            </li>
+        </ul>
+    </div>
+</nav>
+
+<!-- Main Content -->
+<main class="container my-5">
+
+    <!-- Carousel -->
+    <div id="eventCarousel" class="carousel slide mb-5" data-bs-ride="carousel">
+        <div class="carousel-inner">
+
+            <div class="carousel-item active">
+                <img src="https://images.unsplash.com/photo-1506157786151-b8491531f063" class="d-block w-100" style="height:400px; object-fit:cover;">
+            </div>
+
+            <div class="carousel-item">
+                <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3" class="d-block w-100" style="height:400px; object-fit:cover;">
+            </div>
+
+            <div class="carousel-item">
+                <img src="https://images.unsplash.com/photo-1492724441997-5dc865305da7" class="d-block w-100" style="height:400px; object-fit:cover;">
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Events Section -->
+    <section class="row text-center mb-5">
+        <h2 class="mb-4">Upcoming Events</h2>
+
+        <div class="col-md-4">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30" class="card-img-top">
+                <div class="card-body">
+                    <h5>Music Festival</h5>
+                    <p>Experience live music with top artists.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1511578314322-379afb476865" class="card-img-top">
+                <div class="card-body">
+                    <h5>Corporate Meet</h5>
+                    <p>Professional networking and seminars.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486" class="card-img-top">
+                <div class="card-body">
+                    <h5>Wedding Expo</h5>
+                    <p>Plan your dream wedding with experts.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Section -->
+    <section id="register">
+        <h2 class="text-center mb-4">Register Now</h2>
+
+        <form id="registrationForm" class="row g-3 needs-validation" novalidate>
+
+            <div class="col-md-6">
+                <label class="form-label">Full Name</label>
+                <input type="text" class="form-control" required>
+                <div class="invalid-feedback">
+                    Please enter your name.
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-control" required>
+                <div class="invalid-feedback">
+                    Please enter a valid email.
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Event Type</label>
+                <select class="form-select" required>
+                    <option value="">Choose...</option>
+                    <option>Music Festival</option>
+                    <option>Corporate Meet</option>
+                    <option>Wedding Expo</option>
+                </select>
+                <div class="invalid-feedback">
+                    Please select an event.
+                </div>
+            </div>
+
+            <div class="col-12 text-center">
+                <button class="btn btn-primary px-4" type="submit">Register</button>
+            </div>
+
+        </form>
+    </section>
+
+</main>
+
+<!-- Footer -->
+<footer class="bg-dark text-white text-center p-3 mt-5">
+    <p>© 2026 Elite Events. All Rights Reserved.</p>
+</footer>
+
+<!-- Success Modal -->
+<div class="modal fade" id="successModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header bg-success text-white">
+        <h5 class="modal-title">Registration Successful</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        Thank you for registering! We will contact you soon.
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Form Validation Script -->
+<script>
+(() => {
+    'use strict';
+    const form = document.getElementById('registrationForm');
+
+    form.addEventListener('submit', function (event) {
+        event.preventDefault();
+
+        if (!form.checkValidity()) {
+            event.stopPropagation();
+            form.classList.add('was-validated');
+        } else {
+            const modal = new bootstrap.Modal(document.getElementById('successModal'));
+            modal.show();
+            form.reset();
+            form.classList.remove('was-validated');
+        }
+    }, false);
+})();
+</script>
+
+</body>
+</html>

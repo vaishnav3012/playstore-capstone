@@ -1,0 +1,69 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f4f6f8;
+}
+
+/* ===== HEADER ===== */
+header {
+    background: linear-gradient(90deg, #c98a4a, #e6b98a);
+    padding: 15px 30px; 
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+}
+
+.logo img {
+    height: 50px;
+}
+
+/* ===== NAV ===== */
+nav a {
+    margin-left: 25px;
+    text-decoration: none;
+    color: #222;
+    font-weight: 600;
+    position: relative;
+}
+
+nav a:hover {
+    color: #000;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0%;
+    height: 2px;
+    background: black;
+    transition: 0.3s;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+/* ===== MAIN WELCOME CARD ===== */
+main {
+    max-width: 900px;
+    margin: 60px auto;
+    background: white;
+    padding: 60px;
+    border-radius: 12px;
+    text-align: center;
+}
+footer {
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+    color: #666;
+}

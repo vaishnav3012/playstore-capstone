@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>E-Commerce Home</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- ✅ Bootstrap CDN (STEP 1.1 – This is where it goes) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Your CSS file -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body id="top">
+
+
+    <!-- Header -->
+    <header class="bg-dark text-white text-center p-3">
+        <h1>My E-Commerce Store</h1>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container">
+            <a class="navbar-brand" href="#">Categories</a>
+            <ul class="navbar-nav">
+                <li class="nav-item"><a class="nav-link" href="#products">Electronics</a></li>
+                <li class="nav-item"><a class="nav-link" href="#products">Fashion</a></li>
+                <li class="nav-item"><a class="nav-link" href="#top">Home</a></li>
+
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container mt-4">
+
+        <!-- Product Section -->
+        <section id="products" class="row g-4">
+
+
+            <div class="col-md-4">
+                <div class="card product-card">
+                    <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=600"class="card-img-top"alt="Laptop">
+
+                    <div class="card-body">
+                        <h5 class="card-title">Laptop</h5>
+                        <p class="card-text">$800</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card product-card">
+                    <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600"class="card-img-top"alt="Phone">
+
+                    <div class="card-body">
+                        <h5 class="card-title">Phone</h5>
+                        <p class="card-text">$500</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card product-card">
+                    <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600"class="card-img-top"alt="Shirt">
+
+                    <div class="card-body">
+                        <h5 class="card-title">Shirt</h5>
+                        <p class="card-text">$40</p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Newsletter Section -->
+        <section class="mt-5">
+            <h3>Subscribe to Newsletter</h3>
+            <form id="newsletterForm" class="w-50">
+                <input type="email" class="form-control mb-2" placeholder="Enter your email" required>
+                <button type="submit" class="btn btn-primary">Subscribe</button>
+            </form>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white text-center p-3 mt-5">
+        © 2026 My Store
+    </footer>
+
+    <!-- Simple Form Validation -->
+    <script>
+        document.getElementById("newsletterForm").addEventListener("submit", function(e){
+            e.preventDefault();
+            alert("Subscribed Successfully!");
+        });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+
+</body>
+</html>
